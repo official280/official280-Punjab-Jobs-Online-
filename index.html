@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Punjab &amp; Pakistan Jobs Portal — Official Career Gateway</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .hero-pattern {
+      background-color: #064e3b;
+      background-image: radial-gradient(rgba(16, 185, 129, 0.18) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .modal-enter {
+      animation: modalFadeIn 0.2s ease-out forwards;
+    }
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .toast-enter {
+      animation: toastSlide 0.25s ease-out forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Hide scrollbar for horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ==================== PUBLIC PORTAL VIEW ==================== -->
+  <div id="publicView" class="flex-1 flex flex-col">
+
+    <!-- Top Institutional Bar -->
+    <div class="bg-brand-900 text-emerald-100 text-xs py-1.5 px-4 border-b border-emerald-800">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+        <span class="flex items-center gap-2 truncate">
+          <i class="fa-solid fa-landmark text-emerald-400"></i>
+          Government &amp; Private Career Portal — Punjab &amp; Pakistan
+        </span>
+        <span class="hidden sm:flex items-center gap-2 text-emerald-300 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Live Portal Sync Active
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="bg-white/95 backdrop-blur sticky top-0 z-40 border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-brand-700 text-white flex items-center justify-center shadow-md group-hover:bg-brand-800 transition">
+            <i class="fa-solid fa-shield-halved text-lg"></i>
+          </div>
+          <div>
+            <div class="font-extrabold text-brand-900 text-base sm:text-lg leading-tight tracking-tight">Punjab Jobs Portal</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Pakistan Career Gateway</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-semibold text-slate-600">
+          <a href="#home" class="px-3 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Home</a>
+          <a href="#latest-jobs" class="px-3 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Latest Jobs</a>
+          <a href="#departments" class="px-3 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Departments</a>
+          <a href="#apply-guide" class="px-3 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Apply Guide</a>
+          <a href="#payment-accounts" class="px-3 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Accounts</a>
+          <a href="#contact" class="px-3 py-2 rounded-lg hover:bg-brand-50 hover:text-brand-700 transition">Contact</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-3 space-y-1 shadow-lg">
+        <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Home</a>
+        <a href="#latest-jobs" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Latest Jobs</a>
+        <a href="#departments" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Departments</a>
+        <a href="#apply-guide" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Apply Guide</a>
+        <a href="#payment-accounts" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Payment &amp; Accounts</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-700">Contact</a>
+      </div>
+    </header>
+
+    <!-- Hero Search Banner -->
+    <section id="home" class="hero-pattern text-white py-12 sm:py-16 lg:py-20 px-4 relative overflow-hidden">
+      <div class="max-w-5xl mx-auto text-center relative z-10">
+        <div class="inline-flex items-center gap-2 bg-emerald-800/70 border border-emerald-500/30 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-emerald-100 mb-5">
+          <i class="fa-solid fa-badge-check text-emerald-300"></i>
+          Official Punjab &amp; Federal Career Opportunities
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+          Find Your Dream Government &amp; Private Job in Pakistan
+        </h1>
+        <p class="text-emerald-100/90 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto mb-8">
+          Browse verified vacancies across PPSC, FPSC, Health, Education, IT, Banking, Agriculture, Defense, and Remote sectors — and apply online in minutes.
+        </p>
+
+        <!-- Search & Filter Card -->
+        <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-2xl max-w-4xl mx-auto text-slate-800">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+            <div class="lg:col-span-5 relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input id="searchInput" type="text" placeholder="Job title, department or keyword..."
+                class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm" />
+            </div>
+            <div class="lg:col-span-3 relative">
+              <i class="fa-solid fa-layer-group absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <select id="catFilter" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm appearance-none">
+                <option value="">All Departments</option>
+                <option value="Health">Health</option>
+                <option value="Education">Education</option>
+                <option value="IT & Software">IT &amp; Software</option>
+                <option value="Banking">Banking</option>
+                <option value="Agriculture">Agriculture</option>
+                <option value="Municipal">Municipal</option>
+                <option value="Defense">Defense</option>
+                <option value="Government">Government</option>
+                <option value="Remote">Remote</option>
+              </select>
+            </div>
+            <div class="lg:col-span-2 relative">
+              <i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <select id="cityFilter" class="w-full pl-9 pr-3 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm appearance-none">
+                <option value="">All Cities</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Rawalpindi">Rawalpindi</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Bahawalpur">Bahawalpur</option>
+                <option value="Multan">Multan</option>
+                <option value="Faisalabad">Faisalabad</option>
+                <option value="Peshawar">Peshawar</option>
+                <option value="Quetta">Quetta</option>
+                <option value="Remote">Remote</option>
+              </select>
+            </div>
+            <div class="lg:col-span-2">
+              <button id="searchBtn" class="w-full h-full py-3 px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-search"></i> Search
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Stats Counters -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20 w-full">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-md flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-brand-700 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <div>
+            <div id="statTotalJobs" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500">Total Jobs</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-md flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <div>
+            <div id="statDepts" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500">Departments</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-md flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div>
+            <div id="statApplicants" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500">Active Applicants</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-md flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <div>
+            <div id="statShortlisted" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500">Shortlisted</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorized Department Badges -->
+    <section id="departments" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4 w-full">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-grid-2 text-brand-600"></i> Browse by Department
+        </h2>
+        <button id="resetFiltersBtn" class="text-xs sm:text-sm font-semibold text-brand-700 hover:underline">Reset Filters</button>
+      </div>
+      <div id="deptBadges" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Latest Job Openings Grid -->
+    <main id="latest-jobs" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div class="flex items-center gap-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Latest Job Openings</h2>
+          <span id="jobCountBadge" class="bg-brand-100 text-brand-800 text-xs sm:text-sm font-bold px-3 py-1 rounded-full">0 Jobs</span>
+        </div>
+        <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm self-start">
+          <button data-tab="all" class="job-tab px-4 py-1.5 rounded-lg text-sm font-semibold bg-brand-700 text-white transition">All Jobs</button>
+          <button data-tab="featured" class="job-tab px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 transition">
+            <i class="fa-solid fa-star text-amber-400 mr-1"></i> Featured / VIP
+          </button>
+        </div>
+      </div>
+
+      <!-- Jobs Grid -->
+      <div id="jobsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyJobsState" class="hidden bg-white rounded-2xl border-2 border-dashed border-slate-200 p-12 text-center">
+        <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+          <i class="fa-solid fa-folder-open"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800 mb-1">No matching jobs found</h3>
+        <p class="text-slate-500 text-sm mb-4">Try clearing your search or selecting a different department or city.</p>
+        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-brand-700 text-white font-semibold text-sm hover:bg-brand-800 transition">Show All Jobs</button>
+      </div>
+    </main>
+
+    <!-- How to Apply Guide -->
+    <section id="apply-guide" class="bg-white border-y border-slate-200 py-12 px-4 sm:px-6 lg:px-8 mt-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">How to Apply Online</h2>
+          <p class="text-slate-500 text-sm sm:text-base">Follow these four simple steps to submit your application directly to our recruitment team.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="w-10 h-10 rounded-full bg-brand-700 text-white font-bold flex items-center justify-center mb-4">1</div>
+            <h3 class="font-bold text-slate-900 mb-1">Select a Vacancy</h3>
+            <p class="text-sm text-slate-600">Use filters to find a government or private role matching your qualification and city.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="w-10 h-10 rounded-full bg-brand-700 text-white font-bold flex items-center justify-center mb-4">2</div>
+            <h3 class="font-bold text-slate-900 mb-1">Check Eligibility</h3>
+            <p class="text-sm text-slate-600">Click "View &amp; Apply" to review age limit, required degree, salary package, and closing date.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="w-10 h-10 rounded-full bg-brand-700 text-white font-bold flex items-center justify-center mb-4">3</div>
+            <h3 class="font-bold text-slate-900 mb-1">Submit Form</h3>
+            <p class="text-sm text-slate-600">Complete the inline application form with your accurate CNIC, phone, email, and credentials.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="w-10 h-10 rounded-full bg-brand-700 text-white font-bold flex items-center justify-center mb-4">4</div>
+            <h3 class="font-bold text-slate-900 mb-1">Challan / Verification</h3>
+            <p class="text-sm text-slate-600">If required for a post, use the official JazzCash, Easypaisa, or Bank account details below.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment & Account Details Section -->
+    <section id="payment-accounts" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-wallet text-brand-700"></i> Payment &amp; Account Details
+            </h2>
+            <p class="text-slate-500 text-sm mt-1">Official accounts for application processing fees and verification (dynamically managed via Admin Panel).</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full self-start">
+            <i class="fa-solid fa-shield-check"></i> Verified Accounts
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- JazzCash Card -->
+          <div class="rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50 to-white p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-extrabold text-rose-700 text-lg">JazzCash</span>
+                <span class="w-9 h-9 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-mobile-screen-button"></i></span>
+              </div>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between gap-2"><span class="text-slate-500">Account Title:</span><span id="jcTitle" class="font-semibold text-slate-900 text-right">-</span></div>
+                <div class="flex justify-between gap-2"><span class="text-slate-500">Account Number:</span><span id="jcNumber" class="font-mono font-bold text-slate-900">-</span></div>
+              </div>
+            </div>
+            <button onclick="copyField('jcNumber', 'JazzCash number copied!')" class="mt-5 w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-copy"></i> Copy Number
+            </button>
+          </div>
+
+          <!-- Easypaisa Card -->
+          <div class="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-extrabold text-emerald-700 text-lg">Easypaisa</span>
+                <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-money-bill-transfer"></i></span>
+              </div>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between gap-2"><span class="text-slate-500">Account Title:</span><span id="epTitle" class="font-semibold text-slate-900 text-right">-</span></div>
+                <div class="flex justify-between gap-2"><span class="text-slate-500">Account Number:</span><span id="epNumber" class="font-mono font-bold text-slate-900">-</span></div>
+              </div>
+            </div>
+            <button onclick="copyField('epNumber', 'Easypaisa number copied!')" class="mt-5 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-copy"></i> Copy Number
+            </button>
+          </div>
+
+          <!-- Bank Account Card -->
+          <div class="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 to-white p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-extrabold text-blue-800 text-lg">Bank Account</span>
+                <span class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center"><i class="fa-solid fa-building-columns"></i></span>
+              </div>
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between gap-2"><span class="text-slate-500">Bank Name:</span><span id="bkName" class="font-semibold text-slate-900 text-right">-</span></div>
+                <div class="flex justify-between gap-2"><span class="text-slate-500">Account Title:</span><span id="bkTitle" class="font-semibold text-slate-900 text-right">-</span></div>
+                <div class="flex justify-between gap-2"><span class="text-slate-500">Account / IBAN:</span><span id="bkNumber" class="font-mono font-bold text-slate-900 text-xs sm:text-sm break-all text-right">-</span></div>
+              </div>
+            </div>
+            <button onclick="copyField('bkNumber', 'Bank Account / IBAN copied!')" class="mt-5 w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-copy"></i> Copy Account / IBAN
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <footer id="contact" class="bg-brand-900 text-emerald-100 pt-12 pb-6 px-4 sm:px-6 lg:px-8 mt-auto">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-emerald-800">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <span class="font-extrabold text-white text-lg">Punjab Jobs Portal</span>
+          </div>
+          <p class="text-emerald-200/80 text-sm leading-relaxed">
+            A modern recruitment gateway connecting Pakistani talent with verified Government, Semi-Government, and Private sector opportunities across Punjab and nationwide.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold text-white mb-3 text-sm uppercase tracking-wider">Quick Links</h4>
+          <ul class="space-y-2 text-sm text-emerald-200/80">
+            <li><a href="#home" class="hover:text-white transition">Home</a></li>
+            <li><a href="#latest-jobs" class="hover:text-white transition">Latest Jobs</a></li>
+            <li><a href="#departments" class="hover:text-white transition">Departments</a></li>
+            <li><a href="#payment-accounts" class="hover:text-white transition">Payment &amp; Accounts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-white mb-3 text-sm uppercase tracking-wider">Helpdesk &amp; Support</h4>
+          <ul class="space-y-2 text-sm text-emerald-200/80">
+            <li><i class="fa-solid fa-envelope w-5 text-emerald-400"></i> support@punjabjobshub.pk</li>
+            <li><i class="fa-solid fa-phone w-5 text-emerald-400"></i> +92 42 9900 1234</li>
+            <li><i class="fa-solid fa-location-dot w-5 text-emerald-400"></i> Lahore / Bahawalpur, Punjab, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-emerald-300/70">
+        <span>&copy; 2026 Punjab &amp; Pakistan Jobs Portal. All rights reserved.</span>
+        <!-- Subtle/hidden Staff access link -->
+        <button id="openAdminPinBtn" class="text-emerald-300/35 hover:text-emerald-100 transition px-2 py-1 rounded text-[11px] font-medium" aria-label="Staff Portal">
+          Staff
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL (PIN) ==================== -->
+  <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 modal-enter">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center">
+            <i class="fa-solid fa-lock text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">Staff Verification</h3>
+            <p class="text-xs text-slate-500">Enter Admin PIN to continue</p>
+          </div>
+        </div>
+        <button onclick="closeAdminPinModal()" class="text-slate-400 hover:text-slate-700 p-1">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+      <form id="adminPinForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Security PIN</label>
+          <input id="adminPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter PIN"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-500 text-center text-lg tracking-[0.4em] font-bold" required />
+          <p id="adminPinError" class="hidden text-xs text-rose-600 font-semibold mt-2 text-center">Invalid PIN. Please try again.</p>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition shadow-md">
+          Unlock Admin Panel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JOB DETAILS & INLINE APPLY MODAL ==================== -->
+  <div id="jobModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto modal-enter">
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-brand-900 text-white p-5 sm:p-6 flex items-start justify-between gap-4 z-10 rounded-t-3xl">
+        <div>
+          <div id="mBadges" class="flex flex-wrap gap-2 mb-2"></div>
+          <h3 id="mTitle" class="text-xl sm:text-2xl font-extrabold leading-tight"></h3>
+          <p id="mOrg" class="text-emerald-200 text-sm font-medium mt-1"></p>
+        </div>
+        <button onclick="closeJobModal()" class="text-emerald-200 hover:text-white bg-emerald-800/70 hover:bg-emerald-700 w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 space-y-6">
+        <!-- Quick Meta Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500">City / Location</div>
+            <div id="mCity" class="font-bold text-slate-900 mt-0.5">-</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500">Salary Package</div>
+            <div id="mSalary" class="font-bold text-brand-700 mt-0.5">-</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500">Job Type</div>
+            <div id="mType" class="font-bold text-slate-900 mt-0.5">-</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500">Qualification</div>
+            <div id="mQual" class="font-bold text-slate-900 mt-0.5">-</div>
+          </div>
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="text-xs text-slate-500">Age Limit</div>
+            <div id="mAge" class="font-bold text-slate-900 mt-0.5">-</div>
+          </div>
+          <div class="bg-rose-50 p-3 rounded-xl border border-rose-200">
+            <div class="text-xs text-rose-600">Closing Date</div>
+            <div id="mDeadline" class="font-bold text-rose-700 mt-0.5">-</div>
+          </div>
+        </div>
+
+        <!-- Description & Eligibility -->
+        <div>
+          <h4 class="font-bold text-slate-900 text-base mb-2">Job Description &amp; Eligibility</h4>
+          <p id="mDesc" class="text-slate-600 text-sm leading-relaxed whitespace-pre-wrap bg-slate-50 p-4 rounded-xl border border-slate-200"></p>
+        </div>
+
+        <!-- Inline Apply Now Form -->
+        <div class="border-t border-slate-200 pt-6">
+          <h4 class="font-extrabold text-slate-900 text-lg mb-1 flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane text-brand-600"></i> Apply Online for this Position
+          </h4>
+          <p class="text-xs text-slate-500 mb-4">Your application will be submitted directly to the Admin Portal for review and shortlisting.</p>
+
+          <form id="inlineApplyForm" class="space-y-4">
+            <input type="hidden" id="applyJobId" />
+            <input type="hidden" id="applyJobTitle" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+                <input id="appName" type="text" required placeholder="e.g. Muhammad Ali" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">CNIC Number *</label>
+                <input id="appCnic" type="text" required placeholder="e.g. 31202-1234567-1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Email Address *</label>
+                <input id="appEmail" type="email" required placeholder="ali@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
+                <input id="appPhone" type="tel" required placeholder="0300-1234567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Highest Qualification *</label>
+                <input id="appQual" type="text" required placeholder="e.g. BS Computer Science / MBBS" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">City *</label>
+                <input id="appCity" type="text" required placeholder="e.g. Lahore / Bahawalpur" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Expected Salary (Optional)</label>
+                <input id="appSalary" type="text" placeholder="e.g. PKR 120,000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Brief Message / Experience Summary</label>
+                <textarea id="appMessage" rows="3" placeholder="Tell us about your relevant experience or fee transaction ID..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+              </div>
+            </div>
+        <div id="appFeeBox" style="background:#f0fdfa;border:1px solid #99f6e4;padding:12px;border-radius:8px;margin:12px 0;display:none;">
+          <h4 style="margin:0 0 8px 0;color:#0f766e;">Payment &amp; Tax Summary</h4>
+          <div style="display:flex;justify-content:space-between;font-size:0.9rem;">
+            <span id="dispFeeTitle">Application Fee</span>
+            <span id="dispFeeAmount">PKR 0</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-top:4px;">
+            <span id="dispTaxTitle">Processing Tax</span>
+            <span id="dispTaxAmount">PKR 0</span>
+          </div>
+          <hr style="border:0;border-top:1px solid #ccfbf1;margin:8px 0;" />
+          <div style="display:flex;justify-content:space-between;font-weight:bold;color:#0f172a;">
+            <span>Total Payable</span>
+            <span id="dispTotalPayable">PKR 0</span>
+          </div>
+          <input type="text" id="appTxId" placeholder="Enter Transaction ID / Receipt No." style="width:100%;margin-top:8px;padding:8px;border:1px solid #cbd5e1;border-radius:6px;" />
+        </div>
+
+            <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+              <button type="button" onclick="closeJobModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">Cancel</button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check-circle"></i> Submit Application
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PANEL VIEW (PIN-PROTECTED) ==================== -->
+  <div id="adminView" class="hidden min-h-screen bg-slate-100 flex flex-col">
+    <!-- Admin Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <div class="font-bold text-sm sm:text-base leading-tight">Admin Control Panel</div>
+            <div class="text-[11px] text-slate-400">Punjab &amp; Pakistan Jobs Portal</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exitAdminPanel()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+            <i class="fa-solid fa-arrow-left"></i> Back to Public Portal
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Tabs -->
+    <div class="bg-white border-b border-slate-200 sticky top-16 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto no-scrollbar py-2">
+        <button data-admin-tab="jobs" class="admin-tab px-4 py-2 rounded-lg text-sm font-bold bg-brand-700 text-white whitespace-nowrap">
+          <i class="fa-solid fa-briefcase mr-1.5"></i> Manage Jobs
+        </button>
+        <button data-admin-tab="applicants" class="admin-tab px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
+          <i class="fa-solid fa-users mr-1.5"></i> Applicants <span id="adminAppBadge" class="ml-1 bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full text-xs">0</span>
+        </button>
+        <button data-admin-tab="accounts" class="admin-tab px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
+          <i class="fa-solid fa-wallet mr-1.5"></i> Payment Accounts
+        </button>
+        <button data-admin-tab="settings" class="admin-tab px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">
+          <i class="fa-solid fa-gear mr-1.5"></i> Security &amp; Backup
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full flex-1">
+
+      <!-- TAB 1: MANAGE JOBS -->
+      <section id="adminTabJobs" class="space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="jobFormTitle" class="text-lg font-extrabold text-slate-900">Add New Job Vacancy</h2>
+            <button id="cancelEditJobBtn" class="hidden text-xs font-semibold text-rose-600 hover:underline" onclick="resetAdminJobForm()">Cancel Editing</button>
+          </div>
+          <form id="adminJobForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <input type="hidden" id="editJobId" />
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Job Title *</label>
+              <input id="jTitle" type="text" required placeholder="e.g. Medical Officer (BS-17)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Department / Company *</label>
+              <input id="jOrg" type="text" required placeholder="e.g. PPSC / Health Dept" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Category *</label>
+              <select id="jCategory" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                <option>Health</option><option>Education</option><option>IT & Software</option>
+                <option>Banking</option><option>Agriculture</option><option>Municipal</option>
+                <option>Defense</option><option>Government</option><option>Remote</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">City *</label>
+              <input id="jCity" type="text" required placeholder="e.g. Lahore" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Job Type *</label>
+              <select id="jType" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                <option>Permanent</option><option>Contract</option><option>Full-time</option><option>Remote</option><option>Internship</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Salary Package</label>
+              <input id="jSalary" type="text" placeholder="e.g. PKR 95,000 - 130,000" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Qualification</label>
+              <input id="jQual" type="text" placeholder="e.g. MBBS / BS / Masters" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Age Limit</label>
+              <input id="jAge" type="text" placeholder="e.g. 21 - 35 Years" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Closing Date *</label>
+              <input id="jDeadline" type="date" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Description &amp; Eligibility Details *</label>
+              <textarea id="jDesc" rows="3" required placeholder="Full job requirements, responsibilities, and instructions..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+            </div>
+            <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-4 pt-2">
+              <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer">
+                <input id="jFeatured" type="checkbox" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500" />
+                Mark as Featured / VIP Job
+              </label>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition shadow-md">
+                <i class="fa-solid fa-save mr-1.5"></i> Save Job
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Jobs Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between">
+            <h3 class="font-bold text-slate-900">All Published Jobs (<span id="adminJobCount">0</span>)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <tr>
+                  <th class="px-4 py-3">Job Title / Org</th>
+                  <th class="px-4 py-3">Department</th>
+                  <th class="px-4 py-3">City</th>
+                  <th class="px-4 py-3">Closing</th>
+                  <th class="px-4 py-3">VIP</th>
+                  <th class="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminJobsTable" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: APPLICANTS -->
+      <section id="adminTabApplicants" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-extrabold text-slate-900 text-lg">Submitted Applications</h2>
+              <p class="text-xs text-slate-500">Approve, shortlist, reject, or delete candidate submissions.</p>
+            </div>
+          </div>
+          <div id="adminApplicantsList" class="divide-y divide-slate-100"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PAYMENT ACCOUNTS -->
+      <section id="adminTabAccounts" class="hidden">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm max-w-3xl">
+          <h2 class="text-lg font-extrabold text-slate-900 mb-1">Update Payment &amp; Account Details</h2>
+          <p class="text-xs text-slate-500 mb-5">Changes made here immediately update the JazzCash, Easypaisa, and Bank Account cards on the public portal.</p>
+
+          <form id="adminAccountsForm" class="space-y-6">
+            <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-3">
+              <h3 class="font-bold text-rose-800 text-sm"><i class="fa-solid fa-mobile-screen mr-1.5"></i> JazzCash Account</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="editJcTitle" type="text" placeholder="Account Title" class="px-3 py-2 rounded-lg border border-rose-200 bg-white text-sm" required />
+                <input id="editJcNumber" type="text" placeholder="0300-0000000" class="px-3 py-2 rounded-lg border border-rose-200 bg-white text-sm font-mono" required />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+              <h3 class="font-bold text-emerald-800 text-sm"><i class="fa-solid fa-money-bill-transfer mr-1.5"></i> Easypaisa Account</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="editEpTitle" type="text" placeholder="Account Title" class="px-3 py-2 rounded-lg border border-emerald-200 bg-white text-sm" required />
+                <input id="editEpNumber" type="text" placeholder="0345-0000000" class="px-3 py-2 rounded-lg border border-emerald-200 bg-white text-sm font-mono" required />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-3">
+              <h3 class="font-bold text-blue-900 text-sm"><i class="fa-solid fa-building-columns mr-1.5"></i> Bank Account</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="editBkName" type="text" placeholder="Bank Name (e.g. Meezan Bank / HBL)" class="px-3 py-2 rounded-lg border border-blue-200 bg-white text-sm" required />
+                <input id="editBkTitle" type="text" placeholder="Account Title" class="px-3 py-2 rounded-lg border border-blue-200 bg-white text-sm" required />
+                <input id="editBkNumber" type="text" placeholder="Account Number / IBAN" class="sm:col-span-2 px-3 py-2 rounded-lg border border-blue-200 bg-white text-sm font-mono" required />
+              </div>
+            </div>
+
+            <button type="submit" class="px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition shadow-md">
+              <i class="fa-solid fa-check mr-1.5"></i> Save Payment Accounts
+            </button>
+          </form>
+          <div id="adminFeeCard" class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white space-y-4 mt-6">
+  <div class="flex items-center justify-between gap-2">
+    <div>
+      <h3 class="font-bold text-slate-900">Application Fee &amp; Challan Tax Settings</h3>
+      <p class="text-xs text-slate-500">Yahan se change karne par public apply modal turant update hoga.</p>
+    </div>
+    <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700">
+      <input type="checkbox" id="admFeeEnabled" class="rounded" />
+      Enabled
+    </label>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">Fee Title</label>
+      <input type="text" id="admFeeTitle" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">Fee Amount (PKR)</label>
+      <input type="number" id="admFeeAmount" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">Tax / Service Title</label>
+      <input type="text" id="admTaxTitle" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold text-slate-600 mb-1">Tax Amount (PKR)</label>
+      <input type="number" id="admTaxAmount" min="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+    </div>
+  </div>
+
+  <button type="button" onclick="saveFeeSettings()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">
+    Save Fee &amp; Tax
+  </button>
+</div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SECURITY & BACKUP -->
+      <section id="adminTabSettings" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Change PIN -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <h2 class="text-lg font-extrabold text-slate-900 mb-1">Change Admin PIN</h2>
+          <p class="text-xs text-slate-500 mb-4">Default PIN is <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono font-bold">101234</code>. Choose a new numeric PIN for extra security.</p>
+          <form id="changePinForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Current PIN</label>
+              <input id="curPinInput" type="password" inputmode="numeric" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">New PIN (min 4 digits)</label>
+              <input id="newPinInput" type="password" inputmode="numeric" minlength="4" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+              Update Admin PIN
+            </button>
+          </form>
+        </div>
+
+        <!-- Export / Import Backup -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 mb-1">Backup &amp; Restore Data</h2>
+            <p class="text-xs text-slate-500 mb-5">Export all jobs, applicants, payment accounts, and settings as a single JSON file to transfer across devices or back up your portal.</p>
+            <div class="space-y-3">
+              <button onclick="exportPortalData()" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-download"></i> Export JSON Backup
+              </button>
+              <label class="w-full py-3 rounded-xl border-2 border-dashed border-slate-300 hover:border-brand-500 text-slate-700 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-upload"></i> Import JSON Backup
+                <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+              </label>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-4">All data is stored locally under <code class="font-mono">pjh_jobs_v1</code>, <code class="font-mono">pjh_applications_v1</code>, <code class="font-mono">pjh_accounts_v1</code>, and <code class="font-mono">pjh_admin_pin_v1</code>.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // Storage Keys
+    const JOBS_KEY = "pjh_jobs_v1";
+    const APPS_KEY = "pjh_applications_v1";
+    const ACCOUNTS_KEY = "pjh_accounts_v1";
+    const PIN_KEY = "pjh_admin_pin_v1";
+    const DEFAULT_PIN = "101234";
+
+    // Pre-populated 12 realistic Punjab & Pakistan Jobs
+    const DEFAULT_JOBS = [
+      {
+        id: 101,
+        title: "Medical Officer (BS-17)",
+        org: "Primary & Secondary Healthcare Dept Punjab",
+        category: "Health",
+        city: "Lahore",
+        type: "Permanent",
+        salary: "PKR 115,000 - 155,000",
+        qualification: "MBBS + Valid PMDC Registration",
+        ageLimit: "22 - 35 Years",
+        deadline: "2027-01-25",
+        featured: true,
+        description: "Applications are invited from qualified doctors for appointment as Medical Officer (BS-17) across District Headquarter (DHQ) and Tehsil Headquarter (THQ) hospitals in Punjab. Candidates must have completed 1 year of house job."
+      },
+      {
+        id: 102,
+        title: "Assistant Director (BPS-17)",
+        org: "Federal Public Service Commission (FPSC)",
+        category: "Government",
+        city: "Islamabad",
+        type: "Permanent",
+        salary: "PKR 95,000 - 135,000",
+        qualification: "Master's / BS (16 Years Education)",
+        ageLimit: "21 - 30 Years (+5 yr relaxation)",
+        deadline: "2027-02-05",
+        featured: true,
+        description: "Federal recruitment for Assistant Director responsible for policy coordination, file evaluation, and departmental administration. Written test and psychological assessment apply as per FPSC rules."
+      },
+      {
+        id: 103,
+        title: "Lecturer Computer Science (BS-17)",
+        org: "Punjab Public Service Commission (PPSC)",
+        category: "Education",
+        city: "Bahawalpur",
+        type: "Permanent",
+        salary: "PKR 90,000 - 125,000",
+        qualification: "MS / BS Computer Science (2nd Div)",
+        ageLimit: "21 - 36 Years",
+        deadline: "2027-01-30",
+        featured: true,
+        description: "Higher Education Department Punjab seeks dynamic Computer Science lecturers for Government Graduate Colleges. Selected candidates will conduct lectures, lab sessions, and academic evaluations."
+      },
+      {
+        id: 104,
+        title: "Senior Full Stack Engineer (React / Node)",
+        org: "Punjab Information Technology Board (PITB)",
+        category: "IT & Software",
+        city: "Lahore",
+        type: "Contract",
+        salary: "PKR 240,000 - 360,000",
+        qualification: "BS Software Engineering / CS",
+        ageLimit: "23 - 40 Years",
+        deadline: "2027-02-12",
+        featured: true,
+        description: "Join PITB's e-Governance wing to architect citizen-facing web portals and APIs. Strong proficiency in JavaScript, TypeScript, React, Node.js, and PostgreSQL is required."
+      },
+      {
+        id: 105,
+        title: "Relationship Manager — Corporate Banking",
+        org: "Meezan Bank Limited",
+        category: "Banking",
+        city: "Karachi",
+        type: "Full-time",
+        salary: "PKR 150,000 - 220,000",
+        qualification: "BBA / MBA / ACCA",
+        ageLimit: "24 - 38 Years",
+        deadline: "2027-02-08",
+        featured: false,
+        description: "Manage corporate client relationships, Islamic financing proposals, and trade services. Minimum 3 years of commercial or corporate banking experience preferred."
+      },
+      {
+        id: 106,
+        title: "Agriculture Officer (Field Extension)",
+        org: "Agriculture Department Punjab",
+        category: "Agriculture",
+        city: "Multan",
+        type: "Permanent",
+        salary: "PKR 85,000 - 115,000",
+        qualification: "B.Sc (Hons) Agriculture",
+        ageLimit: "21 - 35 Years",
+        deadline: "2027-02-18",
+        featured: false,
+        description: "Responsible for farmer advisory services, modern irrigation awareness, pest management campaigns, and crop yield reporting across Southern Punjab districts."
+      },
+      {
+        id: 107,
+        title: "Sub-Inspector Investigation",
+        org: "Punjab Police / Defense Security",
+        category: "Defense",
+        city: "Rawalpindi",
+        type: "Permanent",
+        salary: "PKR 78,000 - 105,000",
+        qualification: "BA / B.Sc / BS (14-16 Years)",
+        ageLimit: "20 - 28 Years",
+        deadline: "2027-01-28",
+        featured: false,
+        description: "Physical standard test, written exam, and interview required. Selected officers will lead investigation units, maintain law and order, and coordinate with prosecution."
+      },
+      {
+        id: 108,
+        title: "Municipal Officer (Planning & Infrastructure)",
+        org: "Local Government & Community Development",
+        category: "Municipal",
+        city: "Faisalabad",
+        type: "Permanent",
+        salary: "PKR 92,000 - 128,000",
+        qualification: "BS City & Regional Planning / Civil Eng.",
+        ageLimit: "22 - 35 Years",
+        deadline: "2027-02-20",
+        featured: false,
+        description: "Oversee urban zoning compliance, building map approvals, drainage upgrades, and public sanitation projects within municipal corporation limits."
+      },
+      {
+        id: 109,
+        title: "Staff Nurse (Charge Nurse BS-16)",
+        org: "Specialized Healthcare & Medical Education",
+        category: "Health",
+        city: "Multan",
+        type: "Permanent",
+        salary: "PKR 75,000 - 105,000",
+        qualification: "BS Nursing (Generic) + PNC License",
+        ageLimit: "21 - 35 Years",
+        deadline: "2027-02-14",
+        featured: false,
+        description: "Dedicated nursing professionals required for teaching hospitals and emergency units. Shift duties apply with full government allowances."
+      },
+      {
+        id: 110,
+        title: "UI/UX Product Designer (Remote)",
+        org: "PakRemote Digital Studio",
+        category: "Remote",
+        city: "Remote",
+        type: "Remote",
+        salary: "USD 1,200 - 1,800 / month",
+        qualification: "BS / Portfolio in Product Design",
+        ageLimit: "No strict age limit",
+        deadline: "2027-02-25",
+        featured: true,
+        description: "Design responsive web and mobile interfaces in Figma for international SaaS clients. Flexible remote working hours with performance bonuses."
+      },
+      {
+        id: 111,
+        title: "Junior Software Engineer (Python / AI)",
+        org: "National Aerospace Science & Tech Park",
+        category: "IT & Software",
+        city: "Islamabad",
+        type: "Full-time",
+        salary: "PKR 130,000 - 180,000",
+        qualification: "BS Computer Science / AI / Data Science",
+        ageLimit: "21 - 30 Years",
+        deadline: "2027-02-22",
+        featured: false,
+        description: "Work on computer vision, automation pipelines, and REST APIs using Python, FastAPI, and Docker."
+      },
+      {
+        id: 112,
+        title: "Secondary School Educator (SST Science)",
+        org: "School Education Department Punjab",
+        category: "Education",
+        city: "Bahawalpur",
+        type: "Contract",
+        salary: "PKR 68,000 - 92,000",
+        qualification: "BS / M.Sc Physics, Chemistry or Math",
+        ageLimit: "20 - 35 Years",
+        deadline: "2027-02-28",
+        featured: false,
+        description: "Teach matriculation science subjects in government high schools. B.Ed qualification carries additional merit weightage."
+      }
+    ];
+
+    const DEFAULT_ACCOUNTS = {
+      jazzcash: { title: "Punjab Jobs Official", number: "0300-1234567" },
+      easypaisa: { title: "Punjab Jobs Official", number: "0345-7654321" },
+      bank: { bankName: "Meezan Bank Limited", title: "Punjab Jobs Portal", number: "PK00MEZN0001230101234567" }
+    };
+
+    const DEPARTMENTS = [
+      { name: "All", icon: "fa-border-all" },
+      { name: "Health", icon: "fa-heart-pulse" },
+      { name: "Education", icon: "fa-graduation-cap" },
+      { name: "IT & Software", icon: "fa-laptop-code" },
+      { name: "Banking", icon: "fa-building-columns" },
+      { name: "Agriculture", icon: "fa-wheat-awn" },
+      { name: "Municipal", icon: "fa-city" },
+      { name: "Defense", icon: "fa-shield" },
+      { name: "Government", icon: "fa-landmark" },
+      { name: "Remote", icon: "fa-globe" }
+    ];
+
+    let activeTab = "all";
+
+    // ==================== STORAGE HELPERS ====================
+    function getAdminPin() {
+      return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
+    }
+
+    function loadJobs() {
+      try {
+        const raw = localStorage.getItem(JOBS_KEY);
+        if (!raw) {
+          localStorage.setItem(JOBS_KEY, JSON.stringify(DEFAULT_JOBS));
+          return [...DEFAULT_JOBS];
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          localStorage.setItem(JOBS_KEY, JSON.stringify(DEFAULT_JOBS));
+          return [...DEFAULT_JOBS];
+        }
+        return parsed;
+      } catch (e) {
+        return [...DEFAULT_JOBS];
+      }
+    }
+
+    function saveJobs(jobs) {
+      localStorage.setItem(JOBS_KEY, JSON.stringify(jobs));
+    }
+
+    function loadApps() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(APPS_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveApps(apps) {
+      localStorage.setItem(APPS_KEY, JSON.stringify(apps));
+    }
+
+    function loadAccounts() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}");
+        return {
+          jazzcash: { ...DEFAULT_ACCOUNTS.jazzcash, ...(parsed.jazzcash || {}) },
+          easypaisa: { ...DEFAULT_ACCOUNTS.easypaisa, ...(parsed.easypaisa || {}) },
+          bank: { ...DEFAULT_ACCOUNTS.bank, ...(parsed.bank || {}) }
+        };
+      } catch (e) {
+        return DEFAULT_ACCOUNTS;
+      }
+    }
+
+    function saveAccounts(acc) {
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(acc));
+    }
+
+    // ==================== TOAST NOTIFICATION ====================
+    function showToast(msg, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const colors = type === "error"
+        ? "bg-rose-600 text-white"
+        : type === "info"
+        ? "bg-slate-800 text-white"
+        : "bg-brand-700 text-white";
+      el.className = `${colors} px-4 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2.5 toast-enter pointer-events-auto`;
+      el.innerHTML = `<i class="fa-solid ${type === "error" ? "fa-circle-exclamation" : "fa-circle-check"}"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    // Copy helper compatible with iFrames
+    function copyField(elementId, successMsg) {
+      const text = document.getElementById(elementId).textContent.trim();
+      if (!text || text === "-") return;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Could not copy text", "error");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== RENDER PUBLIC PORTAL ====================
+    function renderDeptBadges() {
+      const currentCat = document.getElementById("catFilter").value;
+      const container = document.getElementById("deptBadges");
+      container.innerHTML = DEPARTMENTS.map((d) => {
+        const isActive = (d.name === "All" && !currentCat) || currentCat === d.name;
+        return `
+          <button onclick="selectDeptBadge('${d.name === "All" ? "" : d.name}')"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition ${
+              isActive
+                ? "bg-brand-700 text-white border-brand-700 shadow-sm"
+                : "bg-white text-slate-700 border-slate-200 hover:border-brand-400 hover:text-brand-700"
+            }">
+            <i class="fa-solid ${d.icon}"></i> ${d.name}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectDeptBadge(cat) {
+      document.getElementById("catFilter").value = cat;
+      renderDeptBadges();
+      renderJobs();
+      document.getElementById("latest-jobs").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAllFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("catFilter").value = "";
+      document.getElementById("cityFilter").value = "";
+      activeTab = "all";
+      document.querySelectorAll(".job-tab").forEach((b) => {
+        b.className = b.dataset.tab === "all"
+          ? "job-tab px-4 py-1.5 rounded-lg text-sm font-semibold bg-brand-700 text-white transition"
+          : "job-tab px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 transition";
+      });
+      renderDeptBadges();
+      renderJobs();
+    }
+
+    function renderStats() {
+      const jobs = loadJobs();
+      const apps = loadApps();
+      const uniqueDepts = new Set(jobs.map((j) => j.category).filter(Boolean));
+      const shortlisted = apps.filter((a) => a.status === "Shortlisted" || a.status === "Approved").length;
+
+      document.getElementById("statTotalJobs").textContent = jobs.length;
+      document.getElementById("statDepts").textContent = uniqueDepts.size;
+      document.getElementById("statApplicants").textContent = apps.length;
+      document.getElementById("statShortlisted").textContent = shortlisted;
+      document.getElementById("adminAppBadge").textContent = apps.length;
+    }
+
+    function renderAccounts() {
+      const a = loadAccounts();
+      document.getElementById("jcTitle").textContent = a.jazzcash.title || "-";
+      document.getElementById("jcNumber").textContent = a.jazzcash.number || "-";
+      document.getElementById("epTitle").textContent = a.easypaisa.title || "-";
+      document.getElementById("epNumber").textContent = a.easypaisa.number || "-";
+      document.getElementById("bkName").textContent = a.bank.bankName || "-";
+      document.getElementById("bkTitle").textContent = a.bank.title || "-";
+      document.getElementById("bkNumber").textContent = a.bank.number || "-";
+    }
+
+    function renderJobs() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("catFilter").value;
+      const city = document.getElementById("cityFilter").value;
+      const allJobs = loadJobs();
+
+      const filtered = allJobs.filter((j) => {
+        if (activeTab === "featured" && !j.featured) return false;
+        if (cat && j.category !== cat) return false;
+        if (city && j.city !== city) return false;
+        if (q) {
+          const hay = `${j.title || ""} ${j.org || ""} ${j.category || ""} ${j.city || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("jobCountBadge").textContent = `${filtered.length} ${filtered.length === 1 ? "Job" : "Jobs"}`;
+      const grid = document.getElementById("jobsGrid");
+      const empty = document.getElementById("emptyJobsState");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map((j) => `
+        <article class="bg-white rounded-2xl border ${j.featured ? "border-brand-500 ring-1 ring-brand-500/20" : "border-slate-200"} shadow-sm hover:shadow-lg transition-all p-5 flex flex-col">
+          <div class="flex flex-wrap items-center gap-1.5 mb-3">
+            ${j.featured ? `<span class="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-star"></i> VIP</span>` : ""}
+            <span class="bg-brand-50 text-brand-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(j.category || "General")}</span>
+            <span class="bg-slate-100 text-slate-600 text-[11px] font-semibold px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-location-dot mr-1"></i>${escapeHtml(j.city || "Pakistan")}</span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-1">${escapeHtml(j.title)}</h3>
+          <p class="text-xs sm:text-sm font-medium text-slate-500 mb-4 flex items-center gap-1.5">
+            <i class="fa-solid fa-building text-slate-400"></i> ${escapeHtml(j.org)}
+          </p>
+
+          <div class="space-y-1.5 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-4 mt-auto">
+            <div class="flex justify-between gap-2"><span class="text-slate-400">Salary:</span><span class="font-bold text-brand-700">${escapeHtml(j.salary || "Market Competitive")}</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-400">Type:</span><span class="font-semibold text-slate-800">${escapeHtml(j.type || "Full-time")}</span></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-400">Last Date:</span><span class="font-bold text-rose-600">${escapeHtml(j.deadline || "-")}</span></div>
+          </div>
+
+          <button onclick="openJobModal(${j.id})" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold transition flex items-center justify-center gap-2 shadow-sm">
+            View &amp; Apply <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ==================== JOB DETAILS & INLINE APPLY MODAL ====================
+    function openJobModal(jobId) {
+      const job = loadJobs().find((j) => Number(j.id) === Number(jobId));
+      if (!job) return;
+
+      document.getElementById("mBadges").innerHTML = `
+        ${job.featured ? `<span class="bg-amber-400 text-amber-950 text-xs font-bold px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-star mr-1"></i>Featured / VIP</span>` : ""}
+        <span class="bg-emerald-700 text-emerald-100 text-xs font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(job.category)}</span>
+      `;
+      document.getElementById("mTitle").textContent = job.title;
+      document.getElementById("mOrg").textContent = job.org;
+      document.getElementById("mCity").textContent = job.city || "-";
+      document.getElementById("mSalary").textContent = job.salary || "Market Competitive";
+      document.getElementById("mType").textContent = job.type || "-";
+      document.getElementById("mQual").textContent = job.qualification || "As per post rules";
+      document.getElementById("mAge").textContent = job.ageLimit || "As per rules";
+      document.getElementById("mDeadline").textContent = job.deadline || "-";
+      document.getElementById("mDesc").textContent = job.description || "";
+
+      document.getElementById("applyJobId").value = job.id;
+      document.getElementById("applyJobTitle").value = job.title;
+      document.getElementById("inlineApplyForm").reset();
+      document.getElementById("applyJobId").value = job.id;
+      document.getElementById("applyJobTitle").value = job.title;
+
+      document.getElementById("jobModal").classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      renderApplicationFee();
+      }
+
+    function closeJobModal() {
+      document.getElementById("jobModal").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    document.getElementById("inlineApplyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const apps = loadApps();
+      const newApp = {
+        id: Date.now(),
+        jobId: document.getElementById("applyJobId").value,
+        jobTitle: document.getElementById("applyJobTitle").value,
+        name: document.getElementById("appName").value.trim(),
+        cnic: document.getElementById("appCnic").value.trim(),
+        email: document.getElementById("appEmail").value.trim(),
+        phone: document.getElementById("appPhone").value.trim(),
+        qualification: document.getElementById("appQual").value.trim(),
+        city: document.getElementById("appCity").value.trim(),
+        expectedSalary: document.getElementById("appSalary").value.trim(),
+        message: document.getElementById("appMessage").value.trim(),
+        status: "Pending",
+        submittedAt: new Date().toLocaleString()
+      };
+      apps.unshift(newApp);
+      saveApps(apps);
+      renderStats();
+      closeJobModal();
+      showToast("Application submitted successfully!");
+    });
+
+    // ==================== ADMIN PIN & VIEW SWITCHING ====================
+    function openAdminPinModal() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminPinError").classList.add("hidden");
+      document.getElementById("adminPinModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("adminPinInput").focus(), 100);
+    }
+
+    function closeAdminPinModal() {
+      document.getElementById("adminPinModal").classList.add("hidden");
+    }
+
+    document.getElementById("openAdminPinBtn").addEventListener("click", openAdminPinModal);
+
+    document.getElementById("adminPinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = document.getElementById("adminPinInput").value.trim();
+      if (entered === getAdminPin()) {
+        closeAdminPinModal();
+        document.getElementById("publicView").classList.add("hidden");
+        document.getElementById("adminView").classList.remove("hidden");
+        window.scrollTo(0, 0);
+        renderAdminAll();
+        showToast("Welcome to Admin Panel!");
+      } else {
+        document.getElementById("adminPinError").classList.remove("hidden");
+      }
+    });
+
+    function exitAdminPanel() {
+      document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("publicView").classList.remove("hidden");
+      renderAllPublic();
+      window.scrollTo(0, 0);
+    }
+
+    // Admin Tab Switching
+    document.querySelectorAll(".admin-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.adminTab;
+        document.querySelectorAll(".admin-tab").forEach((b) => {
+          b.className = b === btn
+            ? "admin-tab px-4 py-2 rounded-lg text-sm font-bold bg-brand-700 text-white whitespace-nowrap"
+            : "admin-tab px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap";
+        });
+        document.getElementById("adminTabJobs").classList.toggle("hidden", target !== "jobs");
+        document.getElementById("adminTabApplicants").classList.toggle("hidden", target !== "applicants");
+        document.getElementById("adminTabAccounts").classList.toggle("hidden", target !== "accounts");
+        document.getElementById("adminTabSettings").classList.toggle("hidden", target !== "settings");
+      });
+    });
+
+    // ==================== ADMIN: MANAGE JOBS ====================
+    function renderAdminJobs() {
+      const jobs = loadJobs();
+      document.getElementById("adminJobCount").textContent = jobs.length;
+      const tbody = document.getElementById("adminJobsTable");
+      tbody.innerHTML = jobs.map((j) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3">
+            <div class="font-bold text-slate-900">${escapeHtml(j.title)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(j.org)}</div>
+          </td>
+          <td class="px-4 py-3 text-xs font-semibold text-slate-700">${escapeHtml(j.category)}</td>
+          <td class="px-4 py-3 text-xs text-slate-600">${escapeHtml(j.city)}</td>
+          <td class="px-4 py-3 text-xs font-mono text-rose-600">${escapeHtml(j.deadline || "-")}</td>
+          <td class="px-4 py-3">
+            <button onclick="toggleJobFeatured(${j.id})" class="px-2.5 py-1 rounded-full text-xs font-bold transition ${j.featured ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-500"}">
+              ${j.featured ? '<i class="fa-solid fa-star mr-1"></i>VIP' : "Standard"}
+            </button>
+          </td>
+          <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+            <button onclick="startEditJob(${j.id})" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold">Edit</button>
+            <button onclick="deleteJob(${j.id})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("adminJobForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const jobs = loadJobs();
+      const editId = document.getElementById("editJobId").value;
+      const jobData = {
+        id: editId ? Number(editId) : Date.now(),
+        title: document.getElementById("jTitle").value.trim(),
+        org: document.getElementById("jOrg").value.trim(),
+        category: document.getElementById("jCategory").value,
+        city: document.getElementById("jCity").value.trim(),
+        type: document.getElementById("jType").value,
+        salary: document.getElementById("jSalary").value.trim(),
+        qualification: document.getElementById("jQual").value.trim(),
+        ageLimit: document.getElementById("jAge").value.trim(),
+        deadline: document.getElementById("jDeadline").value,
+        description: document.getElementById("jDesc").value.trim(),
+        featured: document.getElementById("jFeatured").checked
+      };
+
+      if (editId) {
+        const idx = jobs.findIndex((j) => Number(j.id) === Number(editId));
+        if (idx !== -1) jobs[idx] = jobData;
+        showToast("Job updated successfully!");
+      } else {
+        jobs.unshift(jobData);
+        showToast("New job published!");
+      }
+      saveJobs(jobs);
+      resetAdminJobForm();
+      renderAdminJobs();
+      renderStats();
+    });
+
+    function startEditJob(id) {
+      const job = loadJobs().find((j) => Number(j.id) === Number(id));
+      if (!job) return;
+      document.getElementById("editJobId").value = job.id;
+      document.getElementById("jTitle").value = job.title || "";
+      document.getElementById("jOrg").value = job.org || "";
+      document.getElementById("jCategory").value = job.category || "Government";
+      document.getElementById("jCity").value = job.city || "";
+      document.getElementById("jType").value = job.type || "Permanent";
+      document.getElementById("jSalary").value = job.salary || "";
+      document.getElementById("jQual").value = job.qualification || "";
+      document.getElementById("jAge").value = job.ageLimit || "";
+      document.getElementById("jDeadline").value = job.deadline || "";
+      document.getElementById("jDesc").value = job.description || "";
+      document.getElementById("jFeatured").checked = !!job.featured;
+      document.getElementById("jobFormTitle").textContent = "Edit Job Vacancy";
+      document.getElementById("cancelEditJobBtn").classList.remove("hidden");
+      document.getElementById("adminTabJobs").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAdminJobForm() {
+      document.getElementById("adminJobForm").reset();
+      document.getElementById("editJobId").value = "";
+      document.getElementById("jobFormTitle").textContent = "Add New Job Vacancy";
+      document.getElementById("cancelEditJobBtn").classList.add("hidden");
+    }
+
+    function toggleJobFeatured(id) {
+      const jobs = loadJobs();
+      const j = jobs.find((item) => Number(item.id) === Number(id));
+      if (j) {
+        j.featured = !j.featured;
+        saveJobs(jobs);
+        renderAdminJobs();
+        showToast(j.featured ? "Marked as Featured VIP" : "Removed VIP tag");
+      }
+    }
+
+    function deleteJob(id) {
+      const jobs = loadJobs().filter((item) => Number(item.id) !== Number(id));
+      saveJobs(jobs);
+      renderAdminJobs();
+      renderStats();
+      showToast("Job deleted", "info");
+    }
+
+    // ==================== ADMIN: APPLICANTS ====================
+    function renderAdminApplicants() {
+      const apps = loadApps();
+      const list = document.getElementById("adminApplicantsList");
+      document.getElementById("adminAppBadge").textContent = apps.length;
+
+      if (apps.length === 0) {
+        list.innerHTML = `<div class="p-10 text-center text-slate-500 text-sm">No applications submitted yet. Applications submitted on the public portal will appear here immediately.</div>`;
+        return;
+      }
+
+      list.innerHTML = apps.map((a) => {
+        const badgeClass = a.status === "Approved"
+          ? "bg-emerald-100 text-emerald-800"
+          : a.status === "Shortlisted"
+          ? "bg-blue-100 text-blue-800"
+          : a.status === "Rejected"
+          ? "bg-rose-100 text-rose-800"
+          : "bg-amber-100 text-amber-800";
+
+        return `
+          <div class="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-slate-50">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold text-slate-900 text-base">${escapeHtml(a.name)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeClass}">${escapeHtml(a.status)}</span>
+                <span class="text-xs text-slate-400">${escapeHtml(a.submittedAt || "")}</span>
+              </div>
+              <div class="text-xs font-semibold text-brand-700">Applied for: ${escapeHtml(a.jobTitle)}</div>
+              <div class="text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1 pt-1">
+                <span><strong>CNIC:</strong> ${escapeHtml(a.cnic)}</span>
+                <span><strong>Phone:</strong> ${escapeHtml(a.phone)}</span>
+                <span><strong>Email:</strong> ${escapeHtml(a.email)}</span>
+                <span><strong>Qual:</strong> ${escapeHtml(a.qualification)}</span>
+                <span><strong>City:</strong> ${escapeHtml(a.city)}</span>
+                ${a.expectedSalary ? `<span><strong>Exp. Salary:</strong> ${escapeHtml(a.expectedSalary)}</span>` : ""}
+              </div>
+              ${a.message ? `<p class="text-xs text-slate-500 bg-slate-100 p-2 rounded-lg mt-2">${escapeHtml(a.message)}</p>` : ""}
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button onclick="updateAppStatus(${a.id}, 'Approved')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Approve</button>
+              <button onclick="updateAppStatus(${a.id}, 'Shortlisted')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Shortlist</button>
+              <button onclick="updateAppStatus(${a.id}, 'Rejected')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">Reject</button>
+              <button onclick="deleteApp(${a.id})" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateAppStatus(id, status) {
+      const apps = loadApps();
+      const a = apps.find((item) => Number(item.id) === Number(id));
+      if (a) {
+        a.status = status;
+        saveApps(apps);
+        renderAdminApplicants();
+        renderStats();
+        showToast(`Applicant marked as ${status}`);
+      }
+    notifyApplicantStatus 
+        
+    }
+
+    function deleteApp(id) {
+      saveApps(loadApps().filter((item) => Number(item.id) !== Number(id)));
+      renderAdminApplicants();
+      renderStats();
+      showToast("Application deleted", "info");
+    }
+
+    // ==================== ADMIN: PAYMENT ACCOUNTS ====================
+    function populateAdminAccountsForm() {
+      const a = loadAccounts();
+      document.getElementById("editJcTitle").value = a.jazzcash.title || "";
+      document.getElementById("editJcNumber").value = a.jazzcash.number || "";
+      document.getElementById("editEpTitle").value = a.easypaisa.title || "";
+      document.getElementById("editEpNumber").value = a.easypaisa.number || "";
+      document.getElementById("editBkName").value = a.bank.bankName || "";
+      document.getElementById("editBkTitle").value = a.bank.title || "";
+      document.getElementById("editBkNumber").value = a.bank.number || "";
+    }
+
+    document.getElementById("adminAccountsForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const updated = {
+        jazzcash: {
+          title: document.getElementById("editJcTitle").value.trim(),
+          number: document.getElementById("editJcNumber").value.trim()
+        },
+        easypaisa: {
+          title: document.getElementById("editEpTitle").value.trim(),
+          number: document.getElementById("editEpNumber").value.trim()
+        },
+        bank: {
+          bankName: document.getElementById("editBkName").value.trim(),
+          title: document.getElementById("editBkTitle").value.trim(),
+          number: document.getElementById("editBkNumber").value.trim()
+        }
+      };
+      saveAccounts(updated);
+      renderAccounts();
+      showToast("Payment account details updated!");
+    });
+
+    // ==================== ADMIN: SECURITY & BACKUP ====================
+    document.getElementById("changePinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cur = document.getElementById("curPinInput").value.trim();
+      const next = document.getElementById("newPinInput").value.trim();
+      if (cur !== getAdminPin()) {
+        showToast("Current PIN is incorrect!", "error");
+        return;
+      }
+      if (next.length < 4) {
+        showToast("New PIN must be at least 4 digits.", "error");
+        return;
+      }
+      localStorage.setItem(PIN_KEY, next);
+      document.getElementById("changePinForm").reset();
+      showToast("Admin PIN updated successfully!");
+    });
+
+    function exportPortalData() {
+      const backup = {
+        exportedAt: new Date().toISOString(),
+        jobs: loadJobs(),
+        applications: loadApps(),
+        accounts: loadAccounts(),
+        adminPin: getAdminPin()
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `punjab-jobs-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON backup downloaded!");
+    }
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data.jobs)) saveJobs(data.jobs);
+          if (Array.isArray(data.applications)) saveApps(data.applications);
+          if (data.accounts) saveAccounts(data.accounts);
+          if (data.adminPin) localStorage.setItem(PIN_KEY, String(data.adminPin));
+          renderAdminAll();
+          renderAllPublic();
+          showToast("Backup restored successfully!");
+        } catch (err) {
+          showToast("Invalid JSON backup file.", "error");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    // ==================== EVENT LISTENERS & INIT ====================
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => document.getElementById("mobileMenu").classList.add("hidden"));
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderJobs);
+    document.getElementById("catFilter").addEventListener("change", () => { renderDeptBadges(); renderJobs(); });
+    document.getElementById("cityFilter").addEventListener("change", renderJobs);
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      renderJobs();
+      document.getElementById("latest-jobs").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+
+    document.querySelectorAll(".job-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".job-tab").forEach((b) => {
+          b.className = b === btn
+            ? "job-tab px-4 py-1.5 rounded-lg text-sm font-semibold bg-brand-700 text-white transition"
+            : "job-tab px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 transition";
+        });
+        renderJobs();
+      });
+    });
+
+    function renderAllPublic() {
+      renderDeptBadges();
+      renderStats();
+      renderAccounts();
+      renderJobs();
+    }
+
+    function renderAdminAll() {
+      renderAdminJobs();
+      renderAdminApplicants();
+      populateAdminAccountsForm();
+      populateAdminFeeForm();
+      renderStats();
+    }
+
+    window.addEventListener("storage", () => {
+      renderAllPublic();
+      renderApplicationFee();
+      if (!document.getElementById("adminView").classList.contains("hidden")) {
+        renderAdminAll();
+      }
+    })  
+
+const FEE_KEY = "pjh_fee_settings_v1";
+const DEFAULT_FEE = {
+  enabled: true,
+  feeTitle: "Application / Challan Fee",
+  feeAmount: 500,
+  taxTitle: "Processing Tax / Service Charge",
+  taxAmount: 50
+};
+
+function loadFeeSettings() {
+  try {
+    const raw = localStorage.getItem(FEE_KEY);
+    if (!raw) {
+      localStorage.setItem(FEE_KEY, JSON.stringify(DEFAULT_FEE));
+      return { ...DEFAULT_FEE };
+    }
+    return { ...DEFAULT_FEE, ...JSON.parse(raw) };
+  } catch {
+    return { ...DEFAULT_FEE };
+  }
+}
+
+function populateAdminFeeForm() {
+  const f = loadFeeSettings();
+  const el = document.getElementById("admFeeEnabled");
+  if (!el) return;
+  el.checked = !!f.enabled;
+  document.getElementById("admFeeTitle").value = f.feeTitle || "";
+  document.getElementById("admFeeAmount").value = Number(f.feeAmount) || 0;
+  document.getElementById("admTaxTitle").value = f.taxTitle || "";
+  document.getElementById("admTaxAmount").value = Number(f.taxAmount) || 0;
+}
+
+function saveFeeSettings() {
+  const updated = {
+    enabled: !!document.getElementById("admFeeEnabled")?.checked,
+    feeTitle: document.getElementById("admFeeTitle")?.value.trim() || "Application Fee",
+    feeAmount: Math.max(0, Number(document.getElementById("admFeeAmount")?.value) || 0),
+    taxTitle: document.getElementById("admTaxTitle")?.value.trim() || "Processing Tax",
+    taxAmount: Math.max(0, Number(document.getElementById("admTaxAmount")?.value) || 0)
+  };
+  localStorage.setItem(FEE_KEY, JSON.stringify(updated));
+  renderApplicationFee();
+  alert("Fee & Tax settings successfully update ho gayi hain!");
+}
+
+function renderApplicationFee() {
+  const box = document.getElementById("appFeeBox");
+  if (!box) return;
+  const f = loadFeeSettings();
+  const feeAmt = Math.max(0, Number(f.feeAmount) || 0);
+  const taxAmt = Math.max(0, Number(f.taxAmount) || 0);
+  const total = feeAmt + taxAmt;
+  if (!f.enabled || total <= 0) {
+    box.style.display = "none";
+    return;
+  }
+  document.getElementById("dispFeeTitle").textContent = f.feeTitle;
+  document.getElementById("dispFeeAmount").textContent = "PKR " + feeAmt;
+  document.getElementById("dispTaxTitle").textContent = f.taxTitle;
+  document.getElementById("dispTaxAmount").textContent = "PKR " + taxAmt;
+  document.getElementById("dispTotalPayable").textContent = "PKR " + total;
+  box.style.display = "block";
+}
+
+// Initial Boot
+renderAllPublic();
+renderApplicationFee();
+
+  </script>
+</body>
+</html>
